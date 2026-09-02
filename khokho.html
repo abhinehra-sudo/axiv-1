@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kho Kho Uniforms | ProGear India</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-base: #11141a;
+            --bg-surface: #1e232e;
+            --primary: #ff5500;
+            --primary-hover: #e64d00;
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+            --border-light: rgba(255, 255, 255, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background-color: var(--bg-base); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.6; }
+        h1, h2, .logo-text { font-family: 'Roboto Condensed', sans-serif; text-transform: uppercase; }
+
+        .navbar {
+            position: fixed; top: 0; width: 100%; height: 75px; padding: 0 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(17, 20, 26, 0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light); z-index: 1000;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); }
+        .logo-text { font-size: 1.8rem; font-weight: 600; letter-spacing: 1px; }
+        .logo-text span { color: var(--primary); font-weight: 800; margin-left: 4px; }
+        .back-link { color: var(--text-main); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .back-link:hover { color: var(--primary); }
+
+        .page-header { padding: 150px 5% 60px; text-align: center; }
+        .page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+        .page-header p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .gallery-section { padding: 0 5% 100px; }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px;
+        }
+        .gallery-card {
+            background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 8px;
+            overflow: hidden; cursor: pointer; transition: 0.3s;
+        }
+        .gallery-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .gallery-card img { width: 100%; height: 320px; object-fit: cover; display: block; background: #2a303c; }
+        .gallery-card .caption { padding: 15px; font-size: 0.95rem; color: var(--text-muted); }
+
+        .empty-state {
+            text-align: center; padding: 60px 20px; color: var(--text-muted);
+            border: 1px dashed var(--border-light); border-radius: 8px;
+        }
+
+        .lightbox {
+            position: fixed; inset: 0; background: rgba(6,8,10,0.95); display: none;
+            align-items: center; justify-content: center; z-index: 2000; padding: 5%;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+        .lightbox-close {
+            position: absolute; top: 25px; right: 5%; color: #fff; font-size: 2rem;
+            background: none; border: none; cursor: pointer;
+        }
+
+        .whatsapp-float {
+            position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: #25D366;
+            color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; text-decoration: none; box-shadow: 0 5px 20px rgba(0,0,0,0.4); z-index: 999;
+        }
+        .whatsapp-float:hover { background: #1ebe5b; }
+
+        @media(max-width: 768px) {
+            .page-header { padding: 130px 5% 40px; }
+            .page-header h1 { font-size: 2.2rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .gallery-card img { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <svg width="35" height="35" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5L90 25V75L50 95L10 75V25L50 5Z" stroke="#ff5500" stroke-width="8" stroke-linejoin="round"/>
+                <path d="M50 25L75 38V62L50 75L25 62V38L50 25Z" fill="#ff5500"/>
+                <path d="M10 25L50 45L90 25" stroke="#ff5500" stroke-width="8" stroke-linejoin="round"/>
+                <path d="M50 45V95" stroke="#ff5500" stroke-width="8" stroke-linejoin="round"/>
+            </svg>
+            <div class="logo-text">Subhash<span>Sports</span></div>
+        </a>
+        <a href="index.html#sports" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Sports</a>
+    </nav>
+
+    <header class="page-header">
+        <h1>Kho Kho Uniforms</h1>
+        <p>Browse our full catalog of lightweight, durable cotton-mix uniforms. Tell us the design number you like and we will customize the colors, names, and numbers for your team.</p>
+    </header>
+
+    <section class="gallery-section">
+        <div id="gallery" class="gallery-grid"></div>
+        <div id="empty-state" class="empty-state" style="display: none;">
+            No designs found yet. Add image files to <code>sports/khokho/</code> — the gallery updates automatically on the next deploy.
+        </div>
+    </section>
+
+    <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order%20kho%20kho%20uniforms" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+        <img id="lightbox-img" src="" alt="Enlarged kho kho uniform design">
+    </div>
+
+    <script>
+        const folder = 'sports/khokho/';
+
+        fetch(folder + 'manifest.json')
+            .then(res => res.json())
+            .then(files => {
+                const gallery = document.getElementById('gallery');
+                const emptyState = document.getElementById('empty-state');
+                if (!files.length) {
+                    emptyState.style.display = 'block';
+                    return;
+                }
+                files.forEach(name => {
+                    const card = document.createElement('div');
+                    card.className = 'gallery-card';
+                    card.innerHTML = `<img src="${folder}${name}" alt="Kho Kho uniform design ${name}" loading="lazy">
+                        <div class="caption">${name.replace(/\.[^/.]+$/, '')}</div>`;
+                    card.addEventListener('click', () => openLightbox(folder + name));
+                    gallery.appendChild(card);
+                });
+            })
+            .catch(() => {
+                document.getElementById('empty-state').style.display = 'block';
+            });
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+        }
+        document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('active'));
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('active'); });
+    </script>
+</body>
+</html>
