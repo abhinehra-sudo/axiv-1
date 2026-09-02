@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Football Jerseys | ProGear India</title>
+    <title>फुटबॉल जर्सी | प्रोगियर इंडिया</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,9 +30,9 @@
             background: rgba(17, 20, 26, 0.95); backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-light); z-index: 1000;
         }
-        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); }
+        .logo { display: flex; align-items: center; gap: .25rem; text-decoration: none; color: var(--text-main); }
         .logo-text { font-size: 1.8rem; font-weight: 600; letter-spacing: 1px; }
-        .logo-text span { color: var(--primary); font-weight: 800; margin-left: 4px; }
+        .logo-text span { color: var(--primary); font-weight: 800; margin-left: .25rem; }
         .back-link { color: var(--text-main); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 8px; }
         .back-link:hover { color: var(--primary); }
 
@@ -76,6 +76,7 @@
         .whatsapp-float:hover { background: #1ebe5b; }
 
         @media(max-width: 768px) {
+            .logo-text { font-size: 1.25rem; font-weight: 600; letter-spacing: 1px; }
             .page-header { padding: 130px 5% 40px; }
             .page-header h1 { font-size: 2.2rem; }
             .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -87,34 +88,39 @@
 
     <nav class="navbar">
         <a href="index.html" class="logo">
-            <svg width="35" height="35" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M50 5L90 25V75L50 95L10 75V25L50 5Z" stroke="#ff5500" stroke-width="8" stroke-linejoin="round"/>
-                <path d="M50 25L75 38V62L50 75L25 62V38L50 25Z" fill="#ff5500"/>
-                <path d="M10 25L50 45L90 25" stroke="#ff5500" stroke-width="8" stroke-linejoin="round"/>
-                <path d="M50 45V95" stroke="#ff5500" stroke-width="8" stroke-linejoin="round"/>
+            <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#ff5500" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M50 30 Q60 35 67.32 40 Q67.32 50 67.32 60 Q60 65 50 70 Q40 65 32.68 60 Q32.68 50 32.68 40 Q40 35 50 30 Z" fill="#ff5500" stroke="none" />
+                <path d="M50 28 C56 28 56 6 50 6" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M69.052 39 C72.052 44.196 91.104 33.196 88.104 28" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M69.052 61 C66.052 66.196 85.104 77.196 88.104 72" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M50 72 C44 72 44 94 50 94" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M30.948 61 C27.948 55.804 8.896 66.804 11.896 72" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M30.948 39 C33.948 33.804 14.896 24.804 11.896 28" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="50" cy="50" r="26" fill="none" stroke="#ff5500" stroke-width="2" opacity="0.18" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <div class="logo-text">Subhash<span>Sports</span></div>
         </a>
-        <a href="index.html#sports" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Sports</a>
+        <a href="index.html#sports" class="back-link"><i class="fa-solid fa-arrow-left"></i> सभी खेल देखें</a>
     </nav>
 
     <header class="page-header">
-        <h1>Football Jerseys</h1>
-        <p>Browse our full catalog of football kit designs, shorts, and goalkeeper gear. Tell us the design number you like and we will customize the colors, names, and numbers for your team.</p>
+        <h1>फुटबॉल जर्सी</h1>
+        <p>फुटबॉल किट, शॉर्ट्स और गोलकीपर गियर की पूरी कैटलॉग देखें। जो डिज़ाइन नंबर पसंद आए वो हमें बताएं, हम आपकी टीम के हिसाब से रंग, नाम और नंबर कस्टमाइज़ कर देंगे।</p>
     </header>
 
     <section class="gallery-section">
         <div id="gallery" class="gallery-grid"></div>
         <div id="empty-state" class="empty-state" style="display: none;">
-            No designs found yet. Add image files to <code>sports/football/</code> — the gallery updates automatically on the next deploy.
+            अभी कोई डिज़ाइन नहीं मिला। <code>sports/football/</code> में इमेज फाइलें डालें — अगली डिप्लॉय पर गैलरी अपने आप अपडेट हो जाएगी।
         </div>
     </section>
 
-    <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order%20football%20jerseys" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order%20football%20jerseys" target="_blank" class="whatsapp-float" aria-label="व्हाट्सएप पर चैट करें"><i class="fa-brands fa-whatsapp"></i></a>
 
     <div class="lightbox" id="lightbox">
         <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-        <img id="lightbox-img" src="" alt="Enlarged football jersey design">
+        <img id="lightbox-img" src="" alt="बड़ा किया गया फुटबॉल जर्सी डिज़ाइन">
     </div>
 
     <script>
@@ -132,7 +138,7 @@
                 files.forEach(name => {
                     const card = document.createElement('div');
                     card.className = 'gallery-card';
-                    card.innerHTML = `<img src="${folder}${name}" alt="Football jersey design ${name}" loading="lazy">
+                    card.innerHTML = `<img src="${folder}${name}" alt="फुटबॉल जर्सी डिज़ाइन ${name}" loading="lazy">
                         <div class="caption">${name.replace(/\.[^/.]+$/, '')}</div>`;
                     card.addEventListener('click', () => openLightbox(folder + name));
                     gallery.appendChild(card);
