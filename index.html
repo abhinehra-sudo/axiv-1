@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>प्रोगियर इंडिया | कस्टम टीम जर्सी</title>
+    <title>Subhash Sports | कस्टम टीम जर्सी</title>
+    <meta name="description" content="अपनी टीम के लिए कस्टम जर्सी और स्पोर्ट्स किट के डिज़ाइन देखें।">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +23,7 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        [hidden] { display: none !important; }
         body { background-color: var(--bg-base); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.6; }
         h1, h2, h3, h4, .logo-text { font-family: 'Roboto Condensed', sans-serif; text-transform: uppercase; }
 
@@ -278,40 +280,23 @@
             .footer-content { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" href="storefront.css">
 </head>
 <body>
 
     <nav class="navbar">
         <a href="#" class="logo">
-                    <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-         Outer shell 
-        <circle cx="50" cy="50" r="44" fill="none" stroke="#ff5500" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-         Central filled panel (rounded hexagon, football-like) 
-        <path d="
-M50 30
-Q60 35 67.32 40
-Q67.32 50 67.32 60
-Q60 65 50 70
-Q40 65 32.68 60
-Q32.68 50 32.68 40
-Q40 35 50 30
-Z" fill="#ff5500" stroke="none" />
-         Six radial seams at 60° apart (curved, fluid connections) 
-         seam -90° 
-        <path d="M50 28 C56 28 56 6 50 6" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-         seam -30° 
-        <path d="M69.052 39 C72.052 44.196 91.104 33.196 88.104 28" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-         seam 30° 
-        <path d="M69.052 61 C66.052 66.196 85.104 77.196 88.104 72" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-         seam 90° 
-        <path d="M50 72 C44 72 44 94 50 94" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-         seam 150° 
-        <path d="M30.948 61 C27.948 55.804 8.896 66.804 11.896 72" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-         seam 210° 
-        <path d="M30.948 39 C33.948 33.804 14.896 24.804 11.896 28" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-         Subtle inner ring to emphasize curvature (same tone, low opacity) 
-        <circle cx="50" cy="50" r="26" fill="none" stroke="#ff5500" stroke-width="2" opacity="0.18" stroke-linecap="round" stroke-linejoin="round" />
-</svg>
+            <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#ff5500" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M50 30 Q60 35 67.32 40 Q67.32 50 67.32 60 Q60 65 50 70 Q40 65 32.68 60 Q32.68 50 32.68 40 Q40 35 50 30 Z" fill="#ff5500" stroke="none" />
+                <path d="M50 28 C56 28 56 6 50 6" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M69.052 39 C72.052 44.196 91.104 33.196 88.104 28" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M69.052 61 C66.052 66.196 85.104 77.196 88.104 72" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M50 72 C44 72 44 94 50 94" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M30.948 61 C27.948 55.804 8.896 66.804 11.896 72" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M30.948 39 C33.948 33.804 14.896 24.804 11.896 28" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="50" cy="50" r="26" fill="none" stroke="#ff5500" stroke-width="2" opacity="0.18" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
             <div class="logo-text">Subhash<span>Sports</span></div>
         </a>
         <ul class="nav-links">
@@ -320,61 +305,26 @@ Z" fill="#ff5500" stroke="none" />
             <li><a href="#showcase">गैलरी</a></li>
         </ul>
         <div class="nav-actions">
-            <a href="tel:+917891475651" class="call-btn"><i class="fa-solid fa-phone"></i> कॉल करें</a>
+            <a href="#" data-website-phone class="call-btn" hidden><i aria-hidden="true" class="fa-solid fa-phone"></i> कॉल करें</a>
         </div>
     </nav>
 
     <section class="hero">
-        <video class="hero-video" autoplay loop muted playsinline>
-            <source src="video.mp4" type="video/mp4">
-        </video>
+        <video class="hero-video" data-src="video.mp4" loop muted playsinline preload="none" aria-hidden="true"></video>
         <div class="hero-overlay"></div>
 
         <div class="hero-content">
             <div class="tagline">हर टीम के लिए कस्टम जर्सी</div>
             <h1>आपकी टीम.<br>आपके रंग.</h1>
-            <p>स्कूल, अकादमी और क्लब के लिए मजबूत और शानदार जर्सी बनाते हैं। लोगो, खिलाड़ियों के नाम और नंबर — सब कुछ डिज़ाइन में फ्री प्रिंट होता है।</p>
+            <p>स्कूल, अकादमी और क्लब के लिए कस्टम जर्सी डिज़ाइन देखें। अपनी टीम के रंग, नाम और नंबर के साथ विकल्प पूछें।</p>
             <div class="hero-cta-group">
-                <a href="#sports" class="contact-btn" style="font-size: 1.1rem; padding: 15px 35px;">हमारे डिज़ाइन देखें</a>
-               
+                <a href="#sports" class="contact-btn" style="font-size: 1.1rem; padding: 15px 35px;">डिज़ाइन देखें</a>
+                <a href="#" data-website-whatsapp="नमस्ते, मुझे अपनी टीम के लिए कस्टम जर्सी के बारे में जानकारी चाहिए।" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" hidden><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> व्हाट्सएप पर पूछें</a>
             </div>
         </div>
     </section>
 
-    <a href="https://wa.me/917891475651?text=Hi%2C%20I%27d%20like%20to%20order%20custom%20team%20jerseys" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-
-    <div class="features-strip">
-        <div class="feature-card">
-            <div class="feature-info">
-                <i class="fa-solid fa-paintbrush" style="margin-bottom: 10px; display: block;"></i>
-                <h4>नाम-नंबर बिल्कुल फ्री</h4>
-                <p>कोई छुपा हुआ खर्चा नहीं। लोगो, नाम और नंबर हमेशा फ्री में प्रिंट होते हैं।</p>
-            </div>
-        </div>
-        
-        <div class="feature-card">
-            <div class="feature-info">
-                <i class="fa-solid fa-tags" style="margin-bottom: 10px; display: block;"></i>
-                <h4>बल्क ऑर्डर पर इनाम</h4>
-                <p>बड़ा टीम ऑर्डर करें और 50% तक स्टोर क्रेडिट पाएं — अगली बार इस्तेमाल करें।</p>
-            </div>
-        </div>
-        
-        <div class="feature-card">
-            <div class="feature-info">
-                <i class="fa-solid fa-truck-fast" style="margin-bottom: 10px; display: block;"></i>
-                <h4>पूरे भारत में डिलीवरी</h4>
-                <p>देश के किसी भी कोने में, स्कूल या मैदान तक भरोसे के साथ ट्रैकिंग वाली डिलीवरी।</p>
-            </div>
-        </div>
-        <div class="feature-card">
-            <div class="feature-info">
-                <i class="fa-solid fa-shirt" style="margin-bottom: 10px; display: block;"></i>
-                <h4>प्रीमियम स्पोर्ट्स फैब्रिक</h4>
-                <p>हल्का, पसीना सोखने वाला कपड़ा — सबसे कड़े मैच में भी साथ नहीं छोड़ता।</p>
-            </div>
-        </div>
-    </div>
+    <a href="#" data-website-whatsapp="Hi, I'd like to order custom team jerseys" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp" hidden><i aria-hidden="true" class="fa-brands fa-whatsapp"></i></a>
 
     <section class="section-container sports-arena" id="sports">
         <div class="section-header">
@@ -384,63 +334,106 @@ Z" fill="#ff5500" stroke="none" />
 
         <div class="sports-grid">
             <a href="cricket.html" class="sport-card">
-                <div class="card-top"><div class="icon-dock"><i class="fa-solid fa-baseball-bat-ball"></i></div></div>
+                <div class="card-top"><div class="icon-dock"><i aria-hidden="true" class="fa-solid fa-baseball-bat-ball"></i></div></div>
                 <div class="card-bottom">
                     <h3>क्रिकेट</h3>
                     <p>व्हाइट्स, रंगीन T20 जर्सी और ट्रेनिंग किट।</p>
                 </div>
             </a>
             <a href="football.html" class="sport-card">
-                <div class="card-top"><div class="icon-dock"><i class="fa-solid fa-futbol"></i></div></div>
+                <div class="card-top"><div class="icon-dock"><i aria-hidden="true" class="fa-solid fa-futbol"></i></div></div>
                 <div class="card-bottom">
                     <h3>फुटबॉल</h3>
                     <p>जर्सी, शॉर्ट्स और गोलकीपर किट।</p>
                 </div>
             </a>
             <a href="athletics.html" class="sport-card">
-                <div class="card-top"><div class="icon-dock"><i class="fa-solid fa-person-running"></i></div></div>
+                <div class="card-top"><div class="icon-dock"><i aria-hidden="true" class="fa-solid fa-person-running"></i></div></div>
                 <div class="card-bottom">
                     <h3>एथलेटिक्स</h3>
                     <p>एयरो-वेंटेड ट्रैकसूट और रनिंग सिंगलेट।</p>
                 </div>
             </a>
             <a href="volleyball.html" class="sport-card">
-                <div class="card-top"><div class="icon-dock"><i class="fa-solid fa-volleyball"></i></div></div>
+                <div class="card-top"><div class="icon-dock"><i aria-hidden="true" class="fa-solid fa-volleyball"></i></div></div>
                 <div class="card-bottom">
                     <h3>वॉलीबॉल</h3>
                     <p>स्लीवलेस टॉप और हाई-फ्लेक्स शॉर्ट्स।</p>
                 </div>
             </a>
             <a href="kabaddi.html" class="sport-card">
-                <div class="card-top"><div class="icon-dock"><i class="fa-solid fa-people-pulling"></i></div></div>
+                <div class="card-top"><div class="icon-dock"><i aria-hidden="true" class="fa-solid fa-people-pulling"></i></div></div>
                 <div class="card-bottom">
                     <h3>कबड्डी</h3>
                     <p>मजबूत, पकड़ में टिकने वाली कबड्डी जर्सी।</p>
                 </div>
             </a>
             <a href="khokho.html" class="sport-card">
-                <div class="card-top"><div class="icon-dock"><i class="fa-solid fa-person-walking-arrow-right"></i></div></div>
+                <div class="card-top"><div class="icon-dock"><i aria-hidden="true" class="fa-solid fa-person-walking-arrow-right"></i></div></div>
                 <div class="card-bottom">
                     <h3>खो-खो</h3>
                     <p>हल्के और टिकाऊ कॉटन-मिक्स यूनिफॉर्म।</p>
                 </div>
             </a>
             <a href="badminton.html" class="sport-card">
-                <div class="card-top"><div class="icon-dock"><i class="fa-solid fa-feather"></i></div></div>
+                <div class="card-top"><div class="icon-dock"><i aria-hidden="true" class="fa-solid fa-feather"></i></div></div>
                 <div class="card-bottom">
                     <h3>बैडमिंटन</h3>
                     <p>हाथ आराम से घुमाने के लिए हल्के पोलो टी-शर्ट।</p>
                 </div>
             </a>
             <a href="tabletennis.html" class="sport-card">
-                <div class="card-top"><div class="icon-dock"><i class="fa-solid fa-table-tennis-paddle-ball"></i></div></div>
+                <div class="card-top"><div class="icon-dock"><i aria-hidden="true" class="fa-solid fa-table-tennis-paddle-ball"></i></div></div>
                 <div class="card-bottom">
                     <h3>टेबल टेनिस</h3>
-                    <p>ITTF मानकों वाली आरामदायक शर्ट्स।</p>
+                    <p>टेबल टेनिस के लिए शर्ट डिज़ाइन।</p>
                 </div>
             </a>
         </div>
     </section>
+
+    <section class="section-container showcase-section" id="showcase">
+        <div class="section-header">
+            <h2>चुनिंदा टीम डिज़ाइन</h2>
+            <p>हमारे चुनिंदा जर्सी डिज़ाइन देखें और अपनी टीम के लिए विकल्प पूछें।</p>
+        </div>
+
+        <p id="showcase-state" class="showcase-state" role="status">डिज़ाइन लोड हो रहे हैं...</p>
+        <div class="showcase-grid"></div>
+    </section>
+
+    <div class="features-strip">
+        <div class="feature-card">
+            <div class="feature-info">
+                <i aria-hidden="true" class="fa-solid fa-paintbrush" style="margin-bottom: 10px; display: block;"></i>
+                <h4>अपनी टीम की पहचान</h4>
+                <p>टीम के नाम, नंबर और लोगो के विकल्प पूछें।</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-info">
+                <i aria-hidden="true" class="fa-solid fa-tags" style="margin-bottom: 10px; display: block;"></i>
+                <h4>टीम ऑर्डर</h4>
+                <p>अपनी टीम की ज़रूरत के अनुसार मात्रा और कीमत पूछें।</p>
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-info">
+                <i aria-hidden="true" class="fa-solid fa-truck-fast" style="margin-bottom: 10px; display: block;"></i>
+                <h4>डिलीवरी के विकल्प</h4>
+                <p>अपने पते के लिए उपलब्ध डिलीवरी विकल्प पूछें।</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-info">
+                <i aria-hidden="true" class="fa-solid fa-shirt" style="margin-bottom: 10px; display: block;"></i>
+                <h4>स्पोर्ट्स फैब्रिक</h4>
+                <p>अपने खेल के लिए उपलब्ध कपड़े और फिट के विकल्प पूछें।</p>
+            </div>
+        </div>
+    </div>
 
     <section class="section-container order-section" id="how-to-order">
         <div class="section-header">
@@ -450,66 +443,28 @@ Z" fill="#ff5500" stroke="none" />
         
         <div class="timeline-container">
             <div class="step-card">
-                <div class="step-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                <div class="step-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-list"></i></div>
                 <h3>1. खेल और रंग चुनें</h3>
                 <p>बस बताएं कौन सा खेल खेलते हैं, टीम का लोगो भेजें और पसंदीदा रंग चुनें।</p>
             </div>
             
             <div class="step-card">
-                <div class="step-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <div class="step-icon"><i aria-hidden="true" class="fa-solid fa-laptop-code"></i></div>
                 <h3>2. डिज़ाइन देखें और पसंद करें</h3>
                 <p>हमारी डिज़ाइन टीम आपको कैटलॉग भेजेगी, या जर्सी कैसी दिखेगी उसकी डिजिटल तस्वीर बनाकर दिखाएगी।</p>
             </div>
             
             <div class="step-card">
-                <div class="step-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="step-icon"><i aria-hidden="true" class="fa-solid fa-users"></i></div>
                 <h3>3. खिलाड़ियों की लिस्ट भेजें</h3>
-                <p>डिज़ाइन पसंद आते ही, खिलाड़ियों के नाम, नंबर और साइज़ की लिस्ट ईमेल कर दें।</p>
+                <p>डिज़ाइन पसंद आने पर खिलाड़ियों के नाम, नंबर और साइज़ साझा करें।</p>
             </div>
             
             <div class="step-card">
-                <div class="step-icon"><i class="fa-solid fa-box-open"></i></div>
+                <div class="step-icon"><i aria-hidden="true" class="fa-solid fa-box-open"></i></div>
                 <h3>4. हम सिलाई करके डिलीवर करते हैं</h3>
-                <p>जर्सी प्रिंट, सिलाई और पैक होकर 10-14 दिन में आपके दरवाज़े तक पहुंच जाती है।</p>
+                <p>ऑर्डर की तैयारी और डिलीवरी का समय हमसे पूछें।</p>
             </div>
-        </div>
-    </section>
-
-    <section class="section-container showcase-section" id="showcase">
-        <div class="section-header">
-            <h2>हाल की टीम डिज़ाइन</h2>
-            <p>भारत भर की टीमों के लिए बनाई गई असली जर्सी की एक झलक देखें।</p>
-        </div>
-
-        <div class="showcase-grid">
-            
-            <div class="showcase-card">
-                <img src="https://drive.google.com/thumbnail?id=155qhweQoFeqAn38WhFxBh8NmzO5ybwty&sz=w1000" alt="Cricket Jersey Design 801" class="showcase-img">
-                <div class="showcase-info">
-                    <span class="showcase-badge">टीम किट • क्रिकेट</span>
-                    <h3>क्रिकेट डिज़ाइन 801</h3>
-                    <p>बोल्ड कलर-ब्लॉक पैटर्न, टीम क्रेस्ट और हीट-प्रेस्ड नंबर वाली फुल सबलिमेशन प्रिंट जर्सी।</p>
-                </div>
-            </div>
-
-            <div class="showcase-card">
-                <img src="https://drive.google.com/thumbnail?id=1LFO0krjCD4heJf6QHd8fBcXpecJcs9x9&sz=w1000" alt="Cricket Jersey Design" class="showcase-img">
-                <div class="showcase-info">
-                    <span class="showcase-badge">टीम किट • क्रिकेट</span>
-                    <h3>क्रिकेट डिज़ाइन 802</h3>
-                    <p>हल्का मेश फैब्रिक, शार्प कॉलर, टीम लोगो और पीठ पर बोल्ड नाम-नंबर।</p>
-                </div>
-            </div>
-
-            <div class="showcase-card">
-                <img src="https://drive.google.com/thumbnail?id=1aUiIRHRVIWHyiY5OUmMf6NgNr3OzVOzj&sz=w1000" alt="Cricket Jersey Design" class="showcase-img">
-                <div class="showcase-info">
-                    <span class="showcase-badge">टीम किट • क्रिकेट</span>
-                    <h3>क्रिकेट डिज़ाइन 803</h3>
-                    <p>टिकाऊ, स्ट्रेच-फिट जर्सी जो खुलकर खेलने की आज़ादी देती है, साथ में सबलिमेटेड टीम एम्ब्लम।</p>
-                </div>
-            </div>
-
         </div>
     </section>
 
@@ -518,19 +473,17 @@ Z" fill="#ff5500" stroke="none" />
             
             <div class="footer-brand">
                 <a href="#" class="logo" style="margin-bottom: 15px;">
-                    <svg width="30" height="30" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M50 5L90 25V75L50 95L10 75V25L50 5Z" stroke="#ff5500" stroke-width="8" stroke-linejoin="round"/>
                         <path d="M50 25L75 38V62L50 75L25 62V38L50 25Z" fill="#ff5500"/>
                         <path d="M10 25L50 45L90 25" stroke="#ff5500" stroke-width="8" stroke-linejoin="round"/>
                         <path d="M50 45V95" stroke="#ff5500" stroke-width="8" stroke-linejoin="round"/>
                     </svg>
-                    <div class="logo-text">PRO<span>GEAR</span></div>
+                    <div class="logo-text">Subhash<span>Sports</span></div>
                 </a>
-                <p>स्कूल और क्लब की कस्टम जर्सी बनाने में भारत का भरोसेमंद नाम। गर्मी में भी टिके, जीत के लिए बने।</p>
+                <p>स्कूल, क्लब और टीमों के लिए कस्टम जर्सी के डिज़ाइन देखें।</p>
                 <div style="display: flex; gap: 15px; margin-top: 20px;">
-                    <a href="#" style="color: var(--text-muted); font-size: 1.2rem;"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#" style="color: var(--text-muted); font-size: 1.2rem;"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://wa.me/917891475651" target="_blank" style="color: var(--text-muted); font-size: 1.2rem;"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" data-website-whatsapp="" target="_blank" rel="noopener noreferrer" aria-label="व्हाट्सएप पर चैट करें" style="color: var(--text-muted); font-size: 1.2rem;" hidden><i aria-hidden="true" class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
 
@@ -539,35 +492,24 @@ Z" fill="#ff5500" stroke="none" />
                 <ul>
                     <li><a href="#sports">स्पोर्ट्स कैटलॉग</a></li>
                     <li><a href="#how-to-order">ऑर्डर कैसे करें</a></li>
-                    <li><a href="#showcase">हमारा पुराना काम</a></li>
-                    <li><a href="#">फैब्रिक सैंपल मंगाएं</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h4>हमारी पॉलिसी</h4>
-                <ul>
-                    <li><a href="#">साइज़ गाइड</a></li>
-                    <li><a href="#">शिपिंग और डिलीवरी</a></li>
-                    <li><a href="#">बल्क ऑर्डर प्राइसिंग</a></li>
-                    <li><a href="#">रिटर्न पॉलिसी</a></li>
+                    <li><a href="#showcase">चुनिंदा डिज़ाइन</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
                 <h4>हमसे संपर्क करें</h4>
                 <ul class="contact-list">
-                    <li>
-                        <i class="fa-solid fa-phone"></i>
-                        <span><a href="tel:+917891475651" style="color: inherit; text-decoration: none;">+91 78914 75651</a> <br> <small>(सोम-शनि, सुबह 9 से शाम 6 बजे)</small></span>
+                    <li data-contact-phone hidden>
+                        <i aria-hidden="true" class="fa-solid fa-phone"></i>
+                        <span><a href="#" data-website-phone="text" style="color: inherit; text-decoration: none;" hidden></a></span>
                     </li>
-                    <li>
-                        <i class="fa-solid fa-envelope"></i>
-                        <span><a href="mailto:teamorders@progear.in" style="color: inherit; text-decoration: none;">teamorders@progear.in</a></span>
+                    <li hidden>
+                        <i aria-hidden="true" class="fa-solid fa-envelope"></i>
+                        <span><a href="#" data-website-email style="color: inherit; text-decoration: none;"></a></span>
                     </li>
-                    <li>
-                        <i class="fa-solid fa-location-dot"></i>
-                        <span>फेज़ 1, इंडस्ट्रियल एरिया,<br>नई दिल्ली, 110020, भारत</span>
+                    <li hidden>
+                        <i aria-hidden="true" class="fa-solid fa-location-dot"></i>
+                        <span data-website-address></span>
                     </li>
                 </ul>
             </div>
@@ -575,9 +517,11 @@ Z" fill="#ff5500" stroke="none" />
         </div>
         
         <div class="footer-bottom">
-            &copy; 2026 प्रोगियर कस्टम टीमवियर इंडिया। सर्वाधिकार सुरक्षित।
+            &copy; 2026 <span data-website-brand-name>Subhash Sports</span>। सर्वाधिकार सुरक्षित।
         </div>
     </footer>
 
+    <script src="site-config.js"></script>
+    <script src="website.js" defer></script>
 </body>
 </html>

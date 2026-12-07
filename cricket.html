@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>क्रिकेट जर्सी | प्रोगियर इंडिया</title>
+    <title>क्रिकेट जर्सी | Subhash Sports</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,7 @@
             --text-muted: #a0aec0;
             --border-light: rgba(255, 255, 255, 0.1);
         }
+        [hidden] { display: none !important; }
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
         body { background-color: var(--bg-base); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.6; }
         h1, h2, .logo-text { font-family: 'Roboto Condensed', sans-serif; text-transform: uppercase; }
@@ -46,7 +47,7 @@
         }
         .gallery-card {
             background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 8px;
-            overflow: hidden; cursor: pointer; transition: 0.3s;
+            overflow: hidden; cursor: pointer; transition: 0.3s; padding: 0; text-align: left; color: inherit; font: inherit;
         }
         .gallery-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         .gallery-card img { width: 100%; height: 320px; object-fit: cover; display: block; background: #2a303c; }
@@ -83,12 +84,13 @@
             .gallery-card img { height: 200px; }
         }
     </style>
+    <link rel="stylesheet" href="storefront.css">
 </head>
 <body>
 
     <nav class="navbar">
         <a href="index.html" class="logo">
-            <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="50" cy="50" r="44" fill="none" stroke="#ff5500" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M50 30 Q60 35 67.32 40 Q67.32 50 67.32 60 Q60 65 50 70 Q40 65 32.68 60 Q32.68 50 32.68 40 Q40 35 50 30 Z" fill="#ff5500" stroke="none" />
                 <path d="M50 28 C56 28 56 6 50 6" fill="none" stroke="#ff5500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
@@ -101,7 +103,7 @@
             </svg>
             <div class="logo-text">Subhash<span>Sports</span></div>
         </a>
-        <a href="index.html#sports" class="back-link"><i class="fa-solid fa-arrow-left"></i> सभी खेल देखें</a>
+        <a href="index.html#sports" class="back-link"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> सभी खेल देखें</a>
     </nav>
 
     <header class="page-header">
@@ -111,51 +113,28 @@
 
     <section class="gallery-section">
         <div id="gallery" class="gallery-grid"></div>
-        <div id="empty-state" class="empty-state" style="display: none;">
-            अभी कोई डिज़ाइन नहीं मिला। <code>sports/cricket/</code> में इमेज फाइलें डालें — अगली डिप्लॉय पर गैलरी अपने आप अपडेट हो जाएगी।
-        </div>
+        <div id="empty-state" class="empty-state" role="status">डिज़ाइन लोड हो रहे हैं...</div>
     </section>
 
-    <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20order%20cricket%20jerseys" target="_blank" class="whatsapp-float" aria-label="व्हाट्सएप पर चैट करें"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="#" data-website-whatsapp="Hi, I would like to order jerseys" target="_blank" rel="noopener noreferrer" hidden class="whatsapp-float" aria-label="व्हाट्सएप पर चैट करें"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i></a>
 
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-        <img id="lightbox-img" src="" alt="बड़ा किया गया क्रिकेट जर्सी डिज़ाइन">
-    </div>
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+        <div class="lightbox-inner">
+            <div class="lightbox-top">
+                <h2 id="lightbox-title"></h2>
+                <button type="button" class="lightbox-close" id="lightbox-close" aria-label="बंद करें">&times;</button>
+            </div>
+            <img class="lightbox-img" id="lightbox-img" alt="">
+            <p id="lightbox-image-error" class="image-fallback" role="status" hidden>तस्वीर उपलब्ध नहीं है।</p>
+            <div class="lightbox-actions">
+                <button type="button" id="lightbox-previous">पिछला</button>
+                <button type="button" id="lightbox-next">अगला</button>
+                <a id="lightbox-inquiry" class="design-inquiry" target="_blank" rel="noopener noreferrer" hidden>इस डिज़ाइन के बारे में पूछें</a>
+            </div>
+        </div>
+    </dialog>
 
-    <script>
-        const folder = 'sports/cricket/';
-
-        fetch(folder + 'manifest.json')
-            .then(res => res.json())
-            .then(files => {
-                const gallery = document.getElementById('gallery');
-                const emptyState = document.getElementById('empty-state');
-                if (!files.length) {
-                    emptyState.style.display = 'block';
-                    return;
-                }
-                files.forEach(name => {
-                    const card = document.createElement('div');
-                    card.className = 'gallery-card';
-                    card.innerHTML = `<img src="${folder}${name}" alt="क्रिकेट जर्सी डिज़ाइन ${name}" loading="lazy">
-                        <div class="caption">${name.replace(/\.[^/.]+$/, '')}</div>`;
-                    card.addEventListener('click', () => openLightbox(folder + name));
-                    gallery.appendChild(card);
-                });
-            })
-            .catch(() => {
-                document.getElementById('empty-state').style.display = 'block';
-            });
-
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        function openLightbox(src) {
-            lightboxImg.src = src;
-            lightbox.classList.add('active');
-        }
-        document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('active'));
-        lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('active'); });
-    </script>
+    <script src="site-config.js"></script>
+    <script src="website.js" defer></script>
 </body>
 </html>

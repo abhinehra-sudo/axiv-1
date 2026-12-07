@@ -1,0 +1,120 @@
+/* Shared presentation for the static homepage and sport galleries. */
+:focus-visible { outline: 3px solid #ffb389; outline-offset: 3px; }
+html { scroll-padding-top: 90px; }
+.navbar { gap: 1rem; }
+.logo { min-width: 0; }
+.logo-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.back-link { min-height: 44px; flex-shrink: 0; }
+
+.hero {
+    isolation: isolate;
+    min-height: 560px;
+    height: min(78vh, 760px);
+    padding-top: 100px;
+    padding-bottom: 60px;
+    background: radial-gradient(ellipse at 82% 30%, #553020 0, #24212a 35%, #11141a 75%);
+}
+.hero-video { z-index: 0; }
+.hero-overlay { z-index: 1; background: linear-gradient(90deg, rgba(17, 20, 26, .97), rgba(17, 20, 26, .78) 55%, rgba(17, 20, 26, .38)); }
+.hero-content { position: relative; z-index: 2; margin-top: 0; }
+.hero h1 { font-size: clamp(2.8rem, 6vw, 4.8rem); }
+.hero p { margin-bottom: 28px; }
+.hero-cta-group a { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; }
+.hero-cta-group .whatsapp-btn { background: transparent; border: 1px solid #6bd493; }
+.hero-cta-group .whatsapp-btn:hover { background: #126a3d; }
+
+.section-container { padding: clamp(55px, 7vw, 90px) 5%; }
+.section-header { margin-bottom: clamp(28px, 4vw, 50px); }
+.section-header h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.sports-grid, .showcase-grid, .timeline-container, .footer-content { max-width: 1440px; }
+.showcase-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.showcase-card { display: flex; flex-direction: column; }
+.showcase-img { aspect-ratio: 4 / 5; height: auto; object-fit: contain; display: block; }
+.showcase-info { padding: 18px; display: grid; gap: 10px; }
+.showcase-info h3 { margin: 0; overflow-wrap: anywhere; }
+.showcase-info a { color: #ffb389; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.showcase-info .design-inquiry { margin: 0; color: #9ce5b7; }
+.showcase-state { color: var(--text-muted); }
+.features-strip { padding-block: 35px; }
+.footer-content { grid-template-columns: 2fr 1fr 1.5fr; }
+
+.page-header { padding: 135px 5% 38px; }
+.page-header h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.gallery-section { max-width: 1540px; margin: auto; padding-bottom: 120px; }
+.gallery-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.gallery-card { display: flex; flex-direction: column; transform: none; }
+.gallery-card:hover { transform: none; }
+.gallery-open {
+    display: block; width: 100%; padding: 0; border: 0; background: transparent;
+    color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.gallery-card img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
+.gallery-card .caption { padding: 14px 15px 4px; color: var(--text-main); font-weight: 700; overflow-wrap: anywhere; }
+.gallery-hint { display: block; padding: 0 15px 12px; color: var(--text-muted); font-size: .85rem; }
+.design-inquiry {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    margin: auto 12px 12px; padding: 9px 10px; border: 1px solid #397f5a; border-radius: 6px;
+    color: #9ce5b7; text-align: center; text-decoration: none; font-size: .86rem; font-weight: 700;
+}
+.design-inquiry:hover { background: #174630; color: white; }
+.empty-state button, .showcase-state button {
+    display: block; margin: 16px auto 0; min-height: 44px; padding: 8px 18px;
+    border: 1px solid #ffb389; border-radius: 6px; background: transparent; color: #ffb389; cursor: pointer;
+}
+.image-fallback {
+    display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 1rem;
+    background: #2a303c; color: #e2e8f0; text-align: center;
+}
+
+dialog.lightbox {
+    position: fixed; inset: 0; margin: auto; border: 1px solid #48505c; border-radius: 12px;
+    padding: 0; width: min(900px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px);
+    background: #1e232e; color: white; overflow: auto;
+}
+dialog.lightbox[open] { display: block; }
+dialog.lightbox::backdrop { background: rgba(6, 8, 10, .9); }
+.lightbox-inner { padding: 16px; }
+.lightbox-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.lightbox-top h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.lightbox-close { position: static; width: 44px; height: 44px; flex: none; font-size: 2rem; }
+dialog.lightbox .lightbox-img {
+    display: block; width: 100%; height: min(62vh, 620px); max-width: none; max-height: none;
+    margin: 10px 0; background: #11141a; object-fit: contain;
+}
+.lightbox-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.lightbox-actions button, .lightbox-actions a {
+    min-height: 44px; padding: 9px 16px; border: 1px solid #68717d; border-radius: 6px;
+    background: transparent; color: white; font: inherit; text-decoration: none; cursor: pointer;
+}
+.lightbox-actions button:disabled { opacity: .4; cursor: default; }
+.lightbox-actions .design-inquiry { margin: 0 0 0 auto; border-color: #397f5a; color: #9ce5b7; }
+.whatsapp-float { animation: none; }
+
+@media (max-width: 1024px) {
+    .footer-content { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .hero { height: auto; min-height: min(680px, 85svh); }
+    .hero h1 { font-size: clamp(2.8rem, 11vw, 3.5rem); }
+    .hero p { font-size: 1.05rem; }
+    .hero-cta-group { flex-direction: row; }
+    .hero-cta-group a { flex: 1 1 180px; }
+    .page-header { padding: 115px 5% 28px; }
+    .page-header p { font-size: 1rem; }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .gallery-card img { height: auto; }
+    .gallery-card .caption { padding: 12px 10px 4px; }
+    .gallery-hint { padding: 0 10px 10px; }
+    .design-inquiry { margin: auto 8px 8px; padding-inline: 5px; font-size: .8rem; }
+    .whatsapp-float { bottom: max(18px, env(safe-area-inset-bottom)); }
+    .footer-content { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+    .navbar { padding-inline: 4%; }
+    .logo-text { font-size: 1.05rem; }
+    .back-link { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    .hero-video { display: none; }
+}
